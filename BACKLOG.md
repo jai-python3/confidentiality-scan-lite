@@ -19,6 +19,14 @@ This register tracks proposed enhancements, known defects and engineering work. 
 | CI-001 | Establish GitHub Actions CI | CI/CD | High | Proposed | — |
 | CI-002 | Support pre-commit integration | CI/CD | High | Proposed | — |
 
+| REL-001 | Establish semantic version management using uv | Release engineering | High | In progress | — |
+| REL-002 | Establish automated changelog generation and review | Release engineering | High | In progress | — |
+| REL-003 | Establish Conventional Commit conventions | Release engineering | High | In progress | — |
+| REL-004 | Establish release validation recipes | Release engineering | High | In progress | — |
+| REL-005 | Establish GitHub Release automation | Release engineering | Medium | Proposed | — |
+| REL-006 | Establish PyPI Trusted Publishing | Release engineering | Medium | Proposed | — |
+| REL-007 | Establish release approval and confidentiality gates | Release engineering | High | In progress | — |
+
 ## Management conventions
 
 - IDs are stable and never reused. BUG-001 replaces the previously proposed ENH-008.

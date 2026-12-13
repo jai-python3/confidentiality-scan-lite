@@ -96,3 +96,26 @@ Coverage configuration is in `pyproject.toml`. Branch coverage is enabled. The t
 ### Before committing
 
 Run `just check` and inspect the staged diff. Run a confidentiality self-scan after committing and before pushing; manually review all findings. Keep real rules and reports outside the repository. See `AGENTS.md` for engineering constraints and `BACKLOG.md` for planned work. Publishing and release tagging are intentionally manual.
+
+## Versioning and releases
+
+The authoritative version is `[project].version` in `pyproject.toml`. The package follows [Semantic Versioning](https://semver.org/); during 0.x development the API is not considered stable. The initial planned release remains 0.1.0. Git tags use `vMAJOR.MINOR.PATCH`.
+
+After installing this development update, run `uv lock` and `just sync` to resolve the added git-changelog development dependency. Review and commit the lockfile.
+
+| Command | Purpose |
+|---|---|
+| `just version` | Display current package version |
+| `just bump-preview patch` | Preview a patch bump (also accepts minor or major) |
+| `just bump-patch` | Increment patch version |
+| `just bump-minor` | Increment minor version |
+| `just bump-major` | Increment major version |
+| `just changelog-preview` | Render generated changelog to stdout |
+| `just changelog` | Generate a private temporary candidate changelog |
+| `just release-check` | Run quality and packaging validation |
+
+Version bumps update package metadata and refresh the lockfile; inspect both changes. No recipe commits, tags, pushes or publishes. Do not bump the initial version merely for unreleased development changes.
+
+Use [Conventional Commits](https://www.conventionalcommits.org/) so [git-changelog](https://pawamoy.github.io/git-changelog/) can categorize committed changes. The generator does not see uncommitted changes. Before the first tag, generated version headings may differ from the planned version. Review the candidate, merge relevant entries into `CHANGELOG.md`, preserve manual notes and delete the temporary file when finished. The tracked changelog is not overwritten automatically. Generated output can contain sensitive commit messages; keep it private until reviewed.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the development and release workflow. GitHub Actions release automation and PyPI Trusted Publishing are planned, not configured.

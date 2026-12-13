@@ -66,3 +66,35 @@ clean:
 # Display Git status.
 status:
     git --no-pager status
+
+# Preview a major, minor or patch increment without changing files.
+bump-preview part:
+    case {{quote(part)}} in major|minor|patch) uv version --bump {{quote(part)}} --dry-run ;; *) echo 'Expected major, minor or patch' >&2; exit 2 ;; esac
+
+# Increment patch version and refresh lock metadata.
+bump-patch:
+    uv version --bump patch --no-sync
+    uv lock --check
+
+# Increment minor version and refresh lock metadata.
+bump-minor:
+    uv version --bump minor --no-sync
+    uv lock --check
+
+# Increment major version and refresh lock metadata.
+bump-major:
+    uv version --bump major --no-sync
+    uv lock --check
+
+# Preview generated changelog on stdout.
+changelog-preview:
+    uv run --locked git-changelog
+
+# Generate a private candidate changelog for manual review (does not overwrite CHANGELOG.md).
+changelog:
+    @candidate=$(mktemp /tmp/confidentiality-changelog.XXXXXXXX); if uv run --locked git-changelog --convention conventional --template keepachangelog --output "$candidate"; then printf 'Candidate: %s\nReview and merge into CHANGELOG.md manually.\n' "$candidate"; else rm -f -- "$candidate"; exit 1; fi
+
+# Run quality and packaging checks; does not authorize publication.
+release-check: check check-build
+    git --no-pager status --short
+    uv version
