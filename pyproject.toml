@@ -1,0 +1,21 @@
+[project]
+name = "confidentiality-scan-lite"
+version = "0.1.0"
+description = "Local heuristic confidentiality screening for Git repositories"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["typer>=0.15,<1", "rich>=13.9,<15"]
+
+[project.scripts]
+confidentiality-scan-lite = "confidentiality_scan_lite.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.9,<1"]
+
+[tool.ruff]
+target-version = "py311"

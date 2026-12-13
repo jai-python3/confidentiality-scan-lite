@@ -1,0 +1,13 @@
+{
+  "literal_terms": [
+    "REPLACE_WITH_EMPLOYER_NAME",
+    "REPLACE_WITH_CLIENT_NAME",
+    "REPLACE_WITH_INTERNAL_PROJECT_NAME",
+    "REPLACE_WITH_INTERNAL_HOSTNAME",
+    "REPLACE_WITH_PERSONAL_USERNAME"
+  ],
+  "regex_patterns": [
+    "\\b(?:CUI|FOUO|NOFORN)\\b",
+    "\\b(?:company confidential|proprietary information|internal use only|not for public release)\\b"
+  ]
+}
