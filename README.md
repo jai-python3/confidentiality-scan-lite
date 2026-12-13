@@ -35,10 +35,64 @@ Line-based UTF-8 scanning; binary files, unsupported encodings, symlinks and sub
 
 ## Development
 
-```sh
-uv run pytest
-uv run ruff check
-uv run ruff format --check
+### Install development tools
+
+Install Git, Python 3.11 or newer, and [uv](https://docs.astral.sh/uv/getting-started/installation/).
+The repository pins its preferred development Python in `.python-version`.
+Install [Just](https://just.systems/man/en/) on Ubuntu or WSL2:
+
+```bash
+sudo apt update
+sudo apt install just
+just --version
 ```
 
-Generate and commit `uv.lock` using `uv lock` if not supplied. Review the proposed MIT license before publishing.
+If Just is unavailable in your Ubuntu package repository, use an installation method from the official Just documentation. Just is a separate executable, not a Python dependency.
+
+From the repository root, run `uv lock` once after changing dependencies, review the lockfile changes, and commit `uv.lock`. For normal development use:
+
+```bash
+just sync
+just help
+```
+
+### Development commands
+
+`just`, `just help`, and `just --list` display available recipes. `just --show coverage` displays a recipe's implementation; `just --dry-run check` previews the quality checks.
+
+| Command | Purpose |
+|---|---|
+| `just sync` | Synchronize locked development dependencies |
+| `just lock-check` | Verify lockfile consistency |
+| `just test` | Run tests without coverage |
+| `just coverage` | Run tests with branch coverage and terminal, HTML and XML reports |
+| `just lint` | Check lint rules |
+| `just format` | Format source files |
+| `just format-check` | Check formatting without changing files |
+| `just fix` | Apply safe lint fixes and formatting |
+| `just check` | Run lock, formatting, lint and coverage checks |
+| `just build` | Build fresh wheel and source distributions |
+| `just check-build` | Build and validate distributions with Twine |
+| `just version` | Display project version |
+| `just status` | Display Git status |
+| `just clean` | Remove generated build, coverage and cache artifacts |
+
+### Testing and coverage
+
+```bash
+just test
+just coverage
+```
+
+Equivalent commands without Just:
+
+```bash
+uv run --locked pytest -v
+uv run --locked pytest -v --cov --cov-report=term-missing --cov-report=html --cov-report=xml
+```
+
+Coverage configuration is in `pyproject.toml`. Branch coverage is enabled. The terminal report lists missing lines; open `htmlcov/index.html` in a browser for detailed results. `coverage.xml` supports CI integrations, and `.coverage` contains raw data. These generated files are ignored by Git. Each coverage run starts fresh. No minimum threshold is enforced until a baseline is measured and a gate is approved. Coverage does not prove security correctness.
+
+### Before committing
+
+Run `just check` and inspect the staged diff. Run a confidentiality self-scan after committing and before pushing; manually review all findings. Keep real rules and reports outside the repository. See `AGENTS.md` for engineering constraints and `BACKLOG.md` for planned work. Publishing and release tagging are intentionally manual.

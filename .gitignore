@@ -6,3 +6,14 @@ __pycache__/
 dist/
 scan-report-*.json
 confidentiality-rules.json
+
+# Build and coverage artifacts
+build/
+*.egg-info/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.mypy_cache/
+# Private scanner output
+*-review-*.json
